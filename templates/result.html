@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-10">
+        <div class="card shadow border-0 overflow-hidden">
+            <!-- Header -->
+            <div class="card-header text-center py-4 {% if prediction == 1 %}bg-success{% else %}bg-danger{% endif %} text-white">
+                <h2 class="mb-0 fw-bold">
+                    {% if prediction == 1 %}
+                        <i class="fas fa-life-ring me-2"></i> PASSENGER SURVIVED
+                    {% else %}
+                        <i class="fas fa-skull-crossbones me-2"></i> PASSENGER DID NOT SURVIVE
+                    {% endif %}
+                </h2>
+            </div>
+            
+            <div class="card-body p-5">
+                <div class="row mb-5">
+                    <div class="col-md-6 border-end">
+                        <h4 class="text-muted mb-4">Survival Probability</h4>
+                        <div class="d-flex align-items-center">
+                            <h1 class="display-3 fw-bold me-3 {% if probability > 0.5 %}text-success{% else %}text-danger{% endif %}">
+                                {{ (probability * 100) | round(1) }}%
+                            </h1>
+                        </div>
+                        <div class="progress mt-3" style="height: 15px;">
+                            <div class="progress-bar {% if probability > 0.5 %}bg-success{% else %}bg-danger{% endif %}" 
+                                 role="progressbar" 
+                                 style="width: {{ probability * 100 }}%;">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 ps-md-4">
+                        <h4 class="text-muted mb-4">Input Profile</h4>
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><strong>Class:</strong> {{ input_data.Pclass }}</li>
+                            <li class="mb-2"><strong>Sex:</strong> <span class="text-capitalize">{{ input_data.Sex }}</span></li>
+                            <li class="mb-2"><strong>Age:</strong> {{ input_data.Age }}</li>
+                            <li class="mb-2"><strong>Fare:</strong> £{{ input_data.Fare }}</li>
+                            <li class="mb-2"><strong>Family Size:</strong> {{ input_data.SibSp + input_data.Parch + 1 }}</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <hr class="mb-5">
+
+                <!-- Explainable AI Section -->
+                <div class="row">
+                    <div class="col-12">
+                        <h3 class="mb-4"><i class="fas fa-brain me-2 text-primary"></i>AI Decision Explanation</h3>
+                        
+                        <div class="alert alert-info border-0 shadow-sm mb-4">
+                            <strong>Summary:</strong> {{ explanation }}
+                        </div>
+                        
+                        {% if shap_plot %}
+                        <div class="text-center">
+                            <h5 class="text-muted mb-3">Feature Impact (SHAP Waterfall Plot)</h5>
+                            <p class="small text-muted mb-3">This chart explains how each feature pushed the prediction towards 'Survived' (red/positive) or 'Not Survived' (blue/negative).</p>
+                            <img src="{{ url_for('static', filename='images/shap_plots/' + shap_plot) }}" class="img-fluid rounded shadow-sm border" alt="SHAP Explanation Plot">
+                        </div>
+                        {% else %}
+                        <div class="alert alert-warning">
+                            SHAP explainer graph is currently unavailable. Please ensure the model has been trained with SHAP support.
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="text-center mt-5">
+                    <a href="{{ url_for('predictor') }}" class="btn btn-outline-primary btn-lg rounded-pill px-5">
+                        <i class="fas fa-redo me-2"></i>Make Another Prediction
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

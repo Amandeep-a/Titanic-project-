@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 text-center mt-5">
+        <div class="card shadow border-danger">
+            <div class="card-body py-5">
+                <i class="fas fa-exclamation-triangle text-danger fa-4x mb-4"></i>
+                <h2 class="text-danger fw-bold">An Error Occurred</h2>
+                <p class="lead text-muted">{{ message }}</p>
+                <a href="{{ url_for('predictor') }}" class="btn btn-outline-danger mt-3 px-4 rounded-pill">
+                    <i class="fas fa-arrow-left me-2"></i>Go Back
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

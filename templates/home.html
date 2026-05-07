@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row mb-5 align-items-center">
+    <div class="col-lg-6">
+        <h1 class="display-3 fw-bold mb-4 text-primary">RMS Titanic Survival Predictor</h1>
+        <p class="lead mb-4">
+            Discover your chances of surviving the most famous shipwreck in history. Our state-of-the-art Machine Learning pipeline combines historical accuracy with cutting-edge Explainable AI to tell you not just <em>if</em> you would survive, but <em>why</em>.
+        </p>
+        <div class="d-grid gap-3 d-md-flex justify-content-md-start">
+            <a href="{{ url_for('predictor') }}" class="btn btn-primary btn-lg px-4 me-md-2 shadow">Try Predictor</a>
+            <a href="{{ url_for('analytics') }}" class="btn btn-outline-secondary btn-lg px-4">View Analytics</a>
+        </div>
+    </div>
+    <div class="col-lg-6 text-center">
+        <img src="{{ url_for('static', filename='images/titanic_hero.png') }}" alt="Titanic Hero" class="img-fluid rounded shadow-lg" style="max-height: 450px; object-fit: cover; width: 100%;">
+    </div>
+</div>
+
+<div class="row mt-5">
+    <div class="col-12 text-center mb-4">
+        <h2 class="fw-bold">Explainable AI (XAI) Powered</h2>
+        <p class="text-muted">Unveiling the "Black Box" of Machine Learning</p>
+    </div>
+</div>
+
+<div class="row g-4 mb-5">
+    <div class="col-md-4">
+        <div class="card h-100 border-0 shadow-sm text-center p-4">
+            <div class="card-body">
+                <i class="fas fa-brain fa-3x text-primary mb-3"></i>
+                <h4 class="card-title fw-bold">XGBoost Algorithm</h4>
+                <p class="card-text text-muted">
+                    We use extreme gradient boosting, an algorithm known for its precision, trained on the official Titanic dataset to capture complex relationships between age, gender, and class.
+                </p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 border-0 shadow-sm text-center p-4">
+            <div class="card-body">
+                <i class="fas fa-water fa-3x text-success mb-3"></i>
+                <h4 class="card-title fw-bold">SHAP Waterfall Plots</h4>
+                <p class="card-text text-muted">
+                    Every prediction includes a SHAP (SHapley Additive exPlanations) plot. It visually breaks down exactly how much each specific feature contributed to your final survival probability.
+                </p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 border-0 shadow-sm text-center p-4">
+            <div class="card-body">
+                <i class="fas fa-history fa-3x text-warning mb-3"></i>
+                <h4 class="card-title fw-bold">Historical Accuracy</h4>
+                <p class="card-text text-muted">
+                    Our model leverages natural language generation to provide a concise historical summary of your prediction, bridging the gap between statistical probability and real-world history.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-5 align-items-center">
+    <div class="col-lg-5 order-lg-2">
+        <h2 class="fw-bold mb-4">A Look Inside</h2>
+        <p class="lead">
+            The tragedy of the Titanic wasn't just a matter of chance; survival was heavily influenced by demographic factors and socio-economic status. 
+        </p>
+        <p class="text-muted">
+            First-class passengers, especially women and children, were given priority access to lifeboats. Our analytics page allows you to explore these historical patterns dynamically.
+        </p>
+    </div>
+    <div class="col-lg-7 order-lg-1 text-center">
+        <img src="{{ url_for('static', filename='images/titanic_interior.png') }}" alt="Titanic Interior" class="img-fluid rounded shadow-lg" style="max-height: 400px; object-fit: cover; width: 100%;">
+    </div>
+</div>
+<div class="row mb-5 align-items-center">
+    <div class="col-lg-6 text-center mb-4 mb-lg-0">
+        <img src="{{ url_for('static', filename='images/titanic_staircase.png') }}" alt="Titanic Grand Staircase" class="img-fluid rounded shadow-lg" style="max-height: 400px; object-fit: cover; width: 100%;">
+    </div>
+    <div class="col-lg-6">
+        <h2 class="fw-bold mb-4">Unmatched Luxury</h2>
+        <p class="lead">
+            The RMS Titanic was renowned for its unprecedented opulence and scale.
+        </p>
+        <p class="text-muted">
+            The Grand Staircase, available only to first-class passengers, was a testament to the ship's luxury. These class distinctions ultimately played a tragic, yet pivotal role in survival rates during the disaster.
+        </p>
+    </div>
+</div>
+
+<div class="row mb-5 align-items-center">
+    <div class="col-lg-6 order-lg-2 text-center mb-4 mb-lg-0">
+        <img src="{{ url_for('static', filename='images/titanic_departure.png') }}" alt="Titanic Departure" class="img-fluid rounded shadow-lg" style="max-height: 400px; object-fit: cover; width: 100%;">
+    </div>
+    <div class="col-lg-6 order-lg-1">
+        <h2 class="fw-bold mb-4">The Maiden Voyage</h2>
+        <p class="lead">
+            On April 10, 1912, the Titanic departed Southampton, England, carrying over 2,200 passengers and crew.
+        </p>
+        <p class="text-muted">
+            Our machine learning model analyzes the historical data of these passengers, allowing you to run hypothetical scenarios and understand the complex dynamics of survival on that fateful night.
+        </p>
+    </div>
+</div>
+
+{% endblock %}

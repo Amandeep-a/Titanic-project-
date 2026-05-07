@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block head %}
+<!-- Plotly.js -->
+<script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12 text-center">
+        <h2 class="display-5 fw-bold"><i class="fas fa-chart-line me-2 text-primary"></i>Historical Data Analytics</h2>
+        <p class="text-muted">Explore the survival distributions across different demographics.</p>
+    </div>
+</div>
+
+<div class="row g-4 mb-5">
+    <div class="col-md-3">
+        <div class="card bg-primary text-white h-100 border-0 shadow">
+            <div class="card-body text-center d-flex flex-column justify-content-center">
+                <h5 class="card-title text-uppercase mb-2">Total Passengers</h5>
+                <h2 class="display-4 fw-bold">{{ stats.total }}</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card bg-success text-white h-100 border-0 shadow">
+            <div class="card-body text-center d-flex flex-column justify-content-center">
+                <h5 class="card-title text-uppercase mb-2">Overall Survival</h5>
+                <h2 class="display-4 fw-bold">{{ stats.survived_rate }}%</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card bg-info text-white h-100 border-0 shadow">
+            <div class="card-body text-center d-flex flex-column justify-content-center">
+                <h5 class="card-title text-uppercase mb-2">Female Passengers</h5>
+                <h2 class="display-4 fw-bold">{{ stats.female_count }}</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card bg-warning text-dark h-100 border-0 shadow">
+            <div class="card-body text-center d-flex flex-column justify-content-center">
+                <h5 class="card-title text-uppercase mb-2">Male Passengers</h5>
+                <h2 class="display-4 fw-bold">{{ stats.male_count }}</h2>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-6">
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-dark text-white">
+                <h6 class="mb-0">Survival Rate by Passenger Class</h6>
+            </div>
+            <div class="card-body p-0">
+                <!-- Plotly chart 1 -->
+                {{ plot_class | safe }}
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-dark text-white">
+                <h6 class="mb-0">Survival Rate by Gender</h6>
+            </div>
+            <div class="card-body p-0">
+                <!-- Plotly chart 2 -->
+                {{ plot_sex | safe }}
+            </div>
+        </div>
+    </div>
+    <div class="col-12 mt-4">
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-dark text-white">
+                <h6 class="mb-0">Age Distribution of Passengers</h6>
+            </div>
+            <div class="card-body p-0">
+                <!-- Plotly chart 3 -->
+                {{ plot_age | safe }}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

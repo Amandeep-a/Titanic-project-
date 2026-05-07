@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row mb-5">
+    <div class="col-12 text-center">
+        <h1 class="display-4 fw-bold mb-3">Predict Survival on the Titanic</h1>
+        <p class="lead text-muted">Advanced Machine Learning Model with Explainable AI</p>
+    </div>
+</div>
+
+<div class="row g-4">
+    <!-- Prediction Form -->
+    <div class="col-lg-8">
+        <div class="card shadow-sm h-100 border-0">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="fas fa-edit me-2"></i>Passenger Information</h5>
+            </div>
+            <div class="card-body p-4">
+                <form action="{{ url_for('predict') }}" method="POST" id="predictionForm" class="needs-validation" novalidate>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Passenger Class</label>
+                            <select name="pclass" class="form-select" required>
+                                <option value="" disabled selected>Select Class</option>
+                                <option value="1">1st Class (Luxury)</option>
+                                <option value="2">2nd Class (Middle)</option>
+                                <option value="3">3rd Class (Economy)</option>
+                            </select>
+                            <div class="invalid-feedback">Please select a class.</div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Sex</label>
+                            <select name="sex" class="form-select" required>
+                                <option value="" disabled selected>Select Sex</option>
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                            </select>
+                            <div class="invalid-feedback">Please select a sex.</div>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <label class="form-label">Age (Years)</label>
+                            <input type="number" name="age" class="form-control" min="0" max="120" step="0.5" required placeholder="e.g. 29">
+                            <div class="invalid-feedback">Please enter a valid age.</div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Fare Price (£)</label>
+                            <input type="number" name="fare" class="form-control" min="0" step="0.01" required placeholder="e.g. 14.45">
+                            <div class="invalid-feedback">Please enter a valid fare.</div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="form-label">Siblings/Spouses</label>
+                            <input type="number" name="sibsp" class="form-control" min="0" max="10" value="0" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Parents/Children</label>
+                            <input type="number" name="parch" class="form-control" min="0" max="10" value="0" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Port of Embarkation</label>
+                            <select name="embarked" class="form-select" required>
+                                <option value="S" selected>Southampton</option>
+                                <option value="C">Cherbourg</option>
+                                <option value="Q">Queenstown</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-4 text-center">
+                        <button type="submit" class="btn btn-primary btn-lg w-50 px-5 rounded-pill shadow">
+                            <i class="fas fa-magic me-2"></i>Predict Survival
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Analytics Dashboard -->
+    <div class="col-lg-4">
+        <div class="card shadow-sm border-0 h-100">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0"><i class="fas fa-chart-pie me-2"></i>Historical Data Stats</h5>
+            </div>
+            <div class="card-body d-flex flex-column justify-content-center">
+                {% if stats %}
+                <div class="mb-4">
+                    <h6 class="text-muted text-uppercase fw-bold mb-2">Total Passengers</h6>
+                    <h2 class="display-6">{{ stats.total }}</h2>
+                </div>
+                <div class="mb-4">
+                    <h6 class="text-muted text-uppercase fw-bold mb-2">Overall Survival Rate</h6>
+                    <div class="progress" style="height: 25px;">
+                        <div class="progress-bar bg-success" role="progressbar" style="width: {{ stats.survived_rate }}%;">
+                            {{ stats.survived_rate }}%
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-6">
+                        <h6 class="text-muted text-uppercase fw-bold mb-2">Male</h6>
+                        <h4>{{ stats.male_count }}</h4>
+                    </div>
+                    <div class="col-6">
+                        <h6 class="text-muted text-uppercase fw-bold mb-2">Female</h6>
+                        <h4>{{ stats.female_count }}</h4>
+                    </div>
+                </div>
+                {% else %}
+                <p class="text-muted">No historical data available. Please upload titanic.csv</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Client-side form validation
+    (function () {
+        'use strict'
+        var forms = document.querySelectorAll('.needs-validation')
+        Array.prototype.slice.call(forms)
+            .forEach(function (form) {
+                form.addEventListener('submit', function (event) {
+                    if (!form.checkValidity()) {
+                        event.preventDefault()
+                        event.stopPropagation()
+                    }
+                    form.classList.add('was-validated')
+                }, false)
+            })
+    })()
+</script>
+{% endblock %}

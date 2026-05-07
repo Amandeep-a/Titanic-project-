@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-8">
+        <h2 class="fw-bold"><i class="fas fa-database me-2"></i>Admin Dashboard</h2>
+        <p class="text-muted">Recent prediction history and API logs.</p>
+    </div>
+    <div class="col-md-4 text-md-end mt-3 mt-md-0">
+        <a href="{{ url_for('download_history') }}" class="btn btn-success">
+            <i class="fas fa-file-csv me-2"></i>Download Full History (CSV)
+        </a>
+    </div>
+</div>
+
+<div class="card shadow-sm border-0">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover table-striped mb-0">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Timestamp</th>
+                        <th>Pclass</th>
+                        <th>Sex</th>
+                        <th>Age</th>
+                        <th>Fare</th>
+                        <th>Prediction</th>
+                        <th>Probability</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for p in predictions %}
+                    <tr>
+                        <td>{{ p.id }}</td>
+                        <td>{{ p.timestamp }}</td>
+                        <td>{{ p.pclass }}</td>
+                        <td class="text-capitalize">{{ p.sex }}</td>
+                        <td>{{ p.age }}</td>
+                        <td>£{{ p.fare }}</td>
+                        <td>
+                            {% if p.prediction == 1 %}
+                                <span class="badge bg-success">Survived</span>
+                            {% else %}
+                                <span class="badge bg-danger">Not Survived</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ (p.probability * 100) | round(1) }}%</td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="8" class="text-center py-4">No predictions recorded yet.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
